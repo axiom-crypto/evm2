@@ -435,6 +435,7 @@ pub fn validate_sender_and_bump_nonce<'a, T: EvmTypes>(
     nonce: u64,
     max_upfront: U256,
 ) -> HandlerResult<u64> {
+    host.assert_no_message_hook_running();
     let has_nonce_check = host.feature(EvmFeatures::NONCE_CHECK);
     let has_balance_check = host.feature(EvmFeatures::BALANCE_CHECK);
     let has_balance_top_up = host.feature(EvmFeatures::BALANCE_TOP_UP);
